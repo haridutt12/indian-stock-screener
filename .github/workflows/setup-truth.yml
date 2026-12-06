@@ -26,13 +26,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas numpy yfinance
-      - run: python scripts/setup_truth_report.py --years "${{ github.event.inputs.years || '10' }}" | tee reports_stdout.txt
+      - run: python scripts/setup_truth_report.py --universe nifty50 --years "${{ github.event.inputs.years || '10' }}" | tee nifty_stdout.txt
+      - run: python scripts/setup_truth_report.py --universe world --years 20 | tee world_stdout.txt
       - run: |
-          mkdir -p reports/setup_truth
-          mv reports_stdout.txt reports/setup_truth/summary.txt
+          mv nifty_stdout.txt reports/setup_truth/summary.txt
+          mv world_stdout.txt reports/setup_truth_world/summary.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/setup_truth
+          git add reports/setup_truth reports/setup_truth_world
           git commit -m "Setup Truth Test results" || echo "no changes"
           git pull --rebase origin main
           git push origin main

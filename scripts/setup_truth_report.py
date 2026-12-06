@@ -1,6 +1,6 @@
 """Run the Setup Truth Test on Nifty 50 stocks and write the results to reports/setup_truth/.
 
-Usage: python scripts/setup_truth_report.py [--years 10]
+Usage: python scripts/setup_truth_report.py [--universe nifty50|world] [--years 10]
 """
 from __future__ import annotations
 
@@ -19,6 +19,20 @@ from analysis.setup_truth import COST_ROUND_TRIP, MAX_HOLD, STOP_ATR, TARGET_ATR
 from config.stock_universe import NIFTY_50  # noqa: E402
 
 
+WORLD_INDICES = {
+    "^GSPC": "S&P 500 (US)",
+    "^NDX": "Nasdaq 100 (US)",
+    "^N225": "Nikkei 225 (Japan)",
+    "000001.SS": "Shanghai Composite (China)",
+    "^HSI": "Hang Seng (Hong Kong)",
+    "^FTSE": "FTSE 100 (UK)",
+    "^GDAXI": "DAX (Germany)",
+    "^FCHI": "CAC 40 (France)",
+    "^GSPTSE": "S&P/TSX (Canada)",
+    "^NSEI": "Nifty 50 (India)",
+}
+
+
 def load(tickers: list[str], years: int) -> dict[str, pd.DataFrame]:
     raw = yf.download(tickers, period=f"{years}y", interval="1d", auto_adjust=True,
                       group_by="ticker", progress=False, threads=True)
@@ -35,14 +49,18 @@ def load(tickers: list[str], years: int) -> dict[str, pd.DataFrame]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--universe", choices=["nifty50", "world"], default="nifty50")
     ap.add_argument("--years", type=int, default=10)
     args = ap.parse_args()
 
-    tickers = sorted(NIFTY_50.values())
+    if args.universe == "world":
+        tickers, label, folder = list(WORLD_INDICES), "major world stock indices", "setup_truth_world"
+    else:
+        tickers, label, folder = sorted(NIFTY_50.values()), "Nifty 50 stocks", "setup_truth"
     data = load(tickers, args.years)
     summary, trades = run(data)
 
-    outdir = ROOT / "reports" / "setup_truth"
+    outdir = ROOT / "reports" / folder
     outdir.mkdir(parents=True, exist_ok=True)
     summary.to_csv(outdir / "summary.csv", index=False)
     trades.to_csv(outdir / "trades.csv.gz", index=False, compression="gzip")
@@ -50,7 +68,7 @@ def main() -> None:
     start = min(df.index.min() for df in data.values()).date()
     end = max(df.index.max() for df in data.values()).date()
     meta = (
-        f"Run on {date.today()} | {len(data)} Nifty 50 stocks | {start} to {end} | daily data, split/dividend adjusted\n"
+        f"Run on {date.today()} | {len(data)} {label} ({', '.join(data)}) | {start} to {end} | daily data, adjusted\n"
         f"Entry next day's open; stop {STOP_ATR}x ATR(14), target {TARGET_ATR}x ATR(14), max hold {MAX_HOLD} days; "
         f"stop assumed first if both hit in a day; costs {COST_ROUND_TRIP:.2%} round trip\n"
     )

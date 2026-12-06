@@ -100,7 +100,7 @@ def signals(df: pd.DataFrame) -> dict[str, pd.Series]:
         "bb_bounce": (c > lower_bb) & (c.shift() < lower_bb.shift()),
         "engulfing": (c > o) & (c.shift() < o.shift()) & (c >= o.shift()) & (o <= c.shift()),
         "hammer_low": (lower_wick >= 2 * body) & (upper_wick <= 0.3 * rng) & (l <= l.rolling(20).min()),
-        "volume_breakout": (c > prev_high20) & (v >= 2 * v.shift().rolling(20).mean()),
+        "volume_breakout": (c > prev_high20) & (v.shift().rolling(20).mean() > 0) & (v >= 2 * v.shift().rolling(20).mean()),
         "inside_bar": inside.shift(fill_value=False) & (c > h.shift()),
     }
     out["breakout_20d"] = out["breakout_20d"] & ~out["breakout_20d"].shift(fill_value=False)
