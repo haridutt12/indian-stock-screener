@@ -1,0 +1,32 @@
+name: Setup Truth Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: Years of daily data
+        default: "10"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy yfinance
+      - run: python scripts/setup_truth_report.py --years "${{ github.event.inputs.years || '10' }}" | tee reports_stdout.txt
+      - run: |
+          mkdir -p reports/setup_truth
+          mv reports_stdout.txt reports/setup_truth/summary.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/setup_truth
+          git commit -m "Setup Truth Test results" || echo "no changes"
+          git pull --rebase origin main
+          git push origin main
