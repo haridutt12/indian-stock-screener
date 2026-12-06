@@ -1,15 +1,15 @@
-Run on 2026-12-06 | 10 major world stock indices (^GSPC, ^NDX, ^N225, 000001.SS, ^HSI, ^FTSE, ^GDAXI, ^FCHI, ^GSPTSE, ^NSEI) | 2006-12-04 to 2026-12-04 | daily data, adjusted
+Run on 2026-12-06 | 12 major world stock indices (^GSPC, ^NDX, ^RUT, ^N225, 1306.T, 000001.SS, ^HSI, ^FTSE, ^GDAXI, ^FCHI, ^GSPTSE, ^NSEI) | 2006-12-04 to 2026-12-04 | daily data, adjusted
 Entry next day's open; stop 2.0x ATR(14), target 4.0x ATR(14), max hold 20 days; stop assumed first if both hit in a day; costs 0.25% round trip
 
                    name  trades  win_rate  avg_net_return  profit_factor  edge_vs_random  edge_t      verdict
-    EMA 20/50 crossover     481     47.61            0.20           1.13            0.18     1.0 No real edge
-    RSI oversold bounce     528     45.64            0.12           1.05            0.10     0.4 No real edge
-   20-day high breakout    3108     45.17            0.06           1.04            0.04     0.6 No real edge
-         Supertrend buy     844     49.41            0.21           1.13            0.19     1.4 No real edge
-         MACD crossover    1946     45.07            0.03           1.01            0.00     0.0 No real edge
-  Bollinger Band bounce    1391     45.94            0.30           1.16            0.28     2.1 No real edge
-      Bullish engulfing    2149     43.83            0.01           1.01           -0.01    -0.1 No real edge
-      Hammer at support     592     44.26            0.18           1.09            0.16     0.8 No real edge
-        Volume breakout      63     41.27           -0.11           0.93           -0.13    -0.3 No real edge
-    Inside bar breakout    1945     46.27            0.11           1.07            0.09     1.0 No real edge
-Random entry (baseline)   48910     43.78            0.02           1.01            0.00     NaN    Benchmark
+    EMA 20/50 crossover     574     48.61            0.24           1.16            0.19     1.2 No real edge
+    RSI oversold bounce     611     46.81            0.32           1.14            0.27     1.2 No real edge
+   20-day high breakout    3698     44.84            0.05           1.04            0.00     0.1 No real edge
+         Supertrend buy    1018     49.51            0.19           1.12            0.15     0.9 No real edge
+         MACD crossover    2318     45.04            0.01           1.00           -0.04    -0.4 No real edge
+  Bollinger Band bounce    1660     46.51            0.32           1.16            0.27     2.0 No real edge
+      Bullish engulfing    2434     44.41            0.02           1.01           -0.03    -0.3 No real edge
+      Hammer at support     693     43.43            0.01           1.01           -0.03    -0.1 No real edge
+        Volume breakout     101     41.58            0.01           1.00           -0.04    -0.1 No real edge
+    Inside bar breakout    2300     46.57            0.14           1.09            0.10     1.2 No real edge
+Random entry (baseline)   58180     43.97            0.05           1.03            0.00     NaN    Benchmark
