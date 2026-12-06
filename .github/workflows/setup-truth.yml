@@ -16,6 +16,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: setup-truth
+  cancel-in-progress: true
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -31,9 +35,13 @@ jobs:
       - run: |
           mv nifty_stdout.txt reports/setup_truth/summary.txt
           mv world_stdout.txt reports/setup_truth_world/summary.txt
+          cp -r reports /tmp/results
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          rm -rf reports/setup_truth reports/setup_truth_world
+          cp -r /tmp/results/setup_truth /tmp/results/setup_truth_world reports/
           git add reports/setup_truth reports/setup_truth_world
           git commit -m "Setup Truth Test results" || echo "no changes"
-          git pull --rebase origin main
           git push origin main
