@@ -1,0 +1,2 @@
+Run on 2026-12-06 | 49 Nifty 50 stocks | 2016-12-05 to 2026-12-04 | daily data, split/dividend adjusted
+Entry next day's open; stop 2.0x ATR(14), target 4.0x ATR(14), max hold 20 days; stop assumed first if both hit in a day; costs 0.25% round trip
