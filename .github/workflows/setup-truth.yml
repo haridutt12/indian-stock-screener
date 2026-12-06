@@ -1,6 +1,12 @@
 name: Setup Truth Test
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - analysis/setup_truth.py
+      - scripts/setup_truth_report.py
+      - .github/workflows/setup-truth.yml
   workflow_dispatch:
     inputs:
       years:
