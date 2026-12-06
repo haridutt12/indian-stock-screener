@@ -22,7 +22,9 @@ from config.stock_universe import NIFTY_50  # noqa: E402
 WORLD_INDICES = {
     "^GSPC": "S&P 500 (US)",
     "^NDX": "Nasdaq 100 (US)",
+    "^RUT": "Russell 2000 (US)",
     "^N225": "Nikkei 225 (Japan)",
+    "1306.T": "TOPIX, via its largest ETF (Japan)",
     "000001.SS": "Shanghai Composite (China)",
     "^HSI": "Hang Seng (Hong Kong)",
     "^FTSE": "FTSE 100 (UK)",
