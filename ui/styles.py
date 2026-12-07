@@ -741,7 +741,7 @@ def user_sidebar() -> None:
     """Compact user profile card + logout button. Call inside a sidebar block."""
     st.markdown(
         '<div style="font-size:0.72rem;color:#64748b;margin-bottom:10px;">'
-        'Built by <a href="https://haridutt12.github.io/" target="_blank" '
+        'Built by <a href="https://haridutt12.github.io/Portfolio_website/" target="_blank" '
         'style="color:#94a3b8;font-weight:600;text-decoration:underline;">'
         'Hari Dutt Parashar</a>, Python quant developer</div>',
         unsafe_allow_html=True,

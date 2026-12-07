@@ -4,7 +4,7 @@
 
 **Live app**: [stockscreener4.streamlit.app](https://stockscreener4.streamlit.app)
 
-**Built by**: [Hari Dutt Parashar](https://haridutt12.github.io/), Python quant developer. Open to remote contract work.
+**Built by**: [Hari Dutt Parashar](https://haridutt12.github.io/Portfolio_website/), Python quant developer. Open to remote contract work.
 
 ---
 
