@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:09:22.256033+00:00",
+  "updated_at": "2026-12-28T11:07:02.484336+00:00",
   "bulk_block_deals": [
     {
       "date": "2026-12-24",
@@ -2580,18 +2580,6 @@
       "company": "INFY"
     },
     {
-      "Shares": 27426,
-      "URL": "",
-      "txn": "",
-      "person": "Infosys Employee Benefits Trust",
-      "category": "Trustee",
-      "disclosed": "2026-11-25",
-      "Ownership": "D",
-      "value_cr": 0.03,
-      "symbol": "INFY",
-      "company": "INFY"
-    },
-    {
       "Shares": 1308412,
       "URL": "",
       "txn": "",
@@ -2710,6 +2698,18 @@
       "company": "JSWSTEEL"
     },
     {
+      "Shares": 148650,
+      "URL": "",
+      "txn": "",
+      "person": "Jindal (Arti)",
+      "category": "Promoter",
+      "disclosed": "2026-12-17",
+      "Ownership": "D",
+      "value_cr": NaN,
+      "symbol": "JSWSTEEL",
+      "company": "JSWSTEEL"
+    },
+    {
       "Shares": 6529,
       "URL": "",
       "txn": "",
@@ -2818,42 +2818,6 @@
       "company": "JSWSTEEL"
     },
     {
-      "Shares": 1393,
-      "URL": "",
-      "txn": "",
-      "person": "JSW Steel Employees Welfare Trust",
-      "category": "Institution- Corporation",
-      "disclosed": "2026-11-27",
-      "Ownership": "D",
-      "value_cr": 0.0,
-      "symbol": "JSWSTEEL",
-      "company": "JSWSTEEL"
-    },
-    {
-      "Shares": 1111,
-      "URL": "",
-      "txn": "",
-      "person": "JSW Steel Employees Welfare Trust",
-      "category": "Institution- Corporation",
-      "disclosed": "2026-11-26",
-      "Ownership": "D",
-      "value_cr": 0.0,
-      "symbol": "JSWSTEEL",
-      "company": "JSWSTEEL"
-    },
-    {
-      "Shares": 9622,
-      "URL": "",
-      "txn": "",
-      "person": "JSW Steel Employees Welfare Trust",
-      "category": "Institution- Corporation",
-      "disclosed": "2026-11-25",
-      "Ownership": "D",
-      "value_cr": 0.01,
-      "symbol": "JSWSTEEL",
-      "company": "JSWSTEEL"
-    },
-    {
       "Shares": 5000,
       "URL": "",
       "txn": "",
@@ -2942,6 +2906,6 @@
     "bulk_count": 175,
     "block_count": 12,
     "fii_rows": 6,
-    "insider_count": 55
+    "insider_count": 52
   }
 }
